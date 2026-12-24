@@ -50,10 +50,10 @@ The script invokes Clang and LLD directly. Use `--clang /path/to/clang++` and
 `--linker /path/to/ld.lld` to select your toolchain. Use `--profile debug` for
 `-Og` builds; the default release build uses `-Os`. Both include debug symbols.
 
-The C++ example is freestanding firmware for ECUSim's S32K344 model. It initializes
-FlexCAN0, polls its receive mailbox, and logs through LPUART2. It is not a physical
-board bring-up example: clocks, pin routing, watchdogs, and interrupts would need
-hardware-specific initialization.
+The C++ example is freestanding firmware for NXP's S32K3X4EVB-T172 board. It starts
+through an image vector table, switches on the crystal and the clocks it needs, connects
+its pins, sets FlexCAN0 to 500 kbit/s, polls the receive mailbox, and logs through LPUART2
+at 115200 baud. It has run on emulators only, not on a board yet.
 
 ## Open in VS Code
 
