@@ -5,8 +5,13 @@ MEMORY {
 }
 _stack_top = ORIGIN(RAM) + LENGTH(RAM);
 SECTIONS {
-    /* ECUSim's S32K344 boot vector is at flash + 0x400. */
-    .boot : { LONG(0); . = ORIGIN(FLASH) + 0x400; KEEP(*(.vectors)) } > FLASH
+    /* The boot firmware looks for this image vector table: a mark, "start core 0", a
+       reserved word, and where the vector table is (reference manual, 32.5). */
+    .boot : {
+        LONG(0x5AA55AA5) LONG(1) LONG(0) LONG(ORIGIN(FLASH) + 0x400)
+        . = ORIGIN(FLASH) + 0x400;
+        KEEP(*(.vectors))
+    } > FLASH
     .text : { *(.text*) *(.rodata*) } > FLASH
     .ARM.exidx : { *(.ARM.exidx*) } > FLASH
     .data : {
